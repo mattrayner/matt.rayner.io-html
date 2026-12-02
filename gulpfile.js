@@ -38,7 +38,8 @@ var gulp = require("gulp"),
     rev = require("gulp-rev"), // Cache Busting
     revReplace = require("gulp-rev-replace"),
     revdel = require('gulp-rev-delete-original'),
-    fs = require('fs');
+    fs = require('fs'),
+    stream = require('stream');
 
 var debug   = process.env.DEBUG    || false;
 var baseUrl = process.env.BASE_URL || "./";
@@ -180,9 +181,31 @@ function buildSitemap() {
         .pipe(gulp.dest(paths.dist));
 }
 
+// Replace a string in every HTML file passing through the stream
+function replaceInHtml(from, to) {
+    return new stream.Transform({
+        objectMode: true,
+        transform: function(file, enc, done) {
+            if (file.isBuffer()) {
+                file.contents = Buffer.from(file.contents.toString().split(from).join(to));
+            }
+            done(null, file);
+        }
+    });
+}
+
 function calculateCritical() {
+    // Release HTML links its stylesheets by absolute URL (baseUrl). Critical would download
+    // those from the live site, before the new files are uploaded, and rewrite the image URLs
+    // in them relative to a temp file. Point the links at the local dist/ files while critical
+    // runs, then restore them.
+    var absolute = 'href="' + baseUrl + 'css/',
+        local = 'href="/css/';
+
     return gulp.src(paths.html)
+        .pipe(replaceInHtml(absolute, local))
         .pipe(critical({base: paths.dist, inline: true, minify: true, width: 1300, height: 900}))
+        .pipe(replaceInHtml(local, absolute))
         .pipe(gulp.dest(paths.dist));
 }
 

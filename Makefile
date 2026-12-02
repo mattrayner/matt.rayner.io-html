@@ -1,15 +1,19 @@
+# Use mise, when installed, to provide the Node version pinned in .tool-versions
+RUN := $(if $(shell command -v mise 2>/dev/null),mise exec --,)
+GULP := $(RUN) ./node_modules/gulp-cli/bin/gulp.js
+
 build-release:
-	BASE_URL=https://matt.rayner.io/ ./node_modules/gulp-cli/bin/gulp.js release
+	BASE_URL=https://matt.rayner.io/ $(GULP) release
 
 build:
-	./node_modules/gulp-cli/bin/gulp.js
+	$(GULP)
 
 deploy: build-release
-	aws s3 --profile personal sync dist/ s3://matt.rayner.io
-	aws s3 --profile personal mv s3://matt.rayner.io/about.html s3://matt.rayner.io/about
-	aws cloudfront --profile personal create-invalidation --distribution-id E3HOG8IOQC2JWY \
-			--paths /assets/images/* /assets/images/social/* /assets/images/employment/* /assets/images/favicon/* /js/* /css/* /*.html /*.xml /*.pdf \
-					/*.jpg /*.png /about
+	aws s3 --profile raynerdigital sync dist/ s3://matt.rayner.io
+	aws s3 --profile raynerdigital mv s3://matt.rayner.io/about.html s3://matt.rayner.io/about
+	aws cloudfront --profile raynerdigital create-invalidation --distribution-id E3HOG8IOQC2JWY \
+			--paths '/' '/about' '/assets/images/*' '/assets/images/social/*' '/assets/images/employment/*' '/assets/images/favicon/*' \
+					'/js/*' '/css/*' '/*.html' '/*.xml' '/*.pdf' '/*.jpg' '/*.png'
 
 deploy-ci: build-release
 	aws s3 sync dist/ s3://matt.rayner.io
