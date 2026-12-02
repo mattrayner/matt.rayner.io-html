@@ -103,8 +103,8 @@ function html() {
         .pipe(browserSync.reload({ stream: true }));
 }
 
-function assets() {
-    gulp
+function styles() {
+    return gulp
         .src(paths.scss.in)
         // Initialize sourcemaps before compilation starts
         .pipe(sourcemaps.init())
@@ -115,8 +115,27 @@ function assets() {
         // Now add/write the sourcemaps
         .pipe(sourcemaps.write())
         .pipe(gulp.dest(paths.scss.out));
+}
 
-    gulp
+function scripts() {
+    return gulp.src(paths.coffee.in)
+        .pipe(coffeelint())
+        .pipe(coffeelint.reporter())
+        .pipe(coffee({bare: true}).on('error', gutil.log))
+        .pipe(uglify())
+        .pipe(rename({suffix: '.min'}))
+        .pipe(gulp.dest(paths.coffee.out));
+}
+
+function plugins() {
+    return gulp.src(['./node_modules/jquery/dist/jquery.min.js', './app/vendor/jquery.parallax.js', './node_modules/foundation-sites/dist/js/foundation.js', './node_modules/isotope-layout/dist/isotope.pkgd.js'])
+        .pipe(concat('concat.js'))
+        .pipe(rename('plugins.min.js'))
+        .pipe(gulp.dest(paths.coffee.out));
+}
+
+function revCss() {
+    return gulp
         .src(paths.css.in)
         .pipe(rev())
         .pipe(gulp.dest(paths.css.out))
@@ -125,31 +144,20 @@ function assets() {
         .pipe(gulp.dest('.'))
         // Add browsersync stream pipe after compilation
         .pipe(browserSync.stream());
+}
 
-    gulp.src(paths.coffee.in)
-        .pipe(coffeelint())
-        .pipe(coffeelint.reporter())
-        .pipe(coffee({bare: true}).on('error', gutil.log))
+function revJs() {
+    return gulp.src(paths.js.in)
         .pipe(uglify())
-        .pipe(rename({suffix: '.min'}))
-        .pipe(gulp.dest(paths.coffee.out));
-
-    gulp.src(paths.js.in)
-        .pipe(uglify())
-        .pipe(gulp.dest(paths.js.out));
-
-    gulp.src(['./node_modules/jquery/dist/jquery.min.js', './app/vendor/jquery.parallax.js', './node_modules/foundation-sites/dist/js/foundation.js', './node_modules/isotope-layout/dist/isotope.pkgd.js'])
-        .pipe(concat('concat.js'))
-        .pipe(rename('plugins.min.js'))
-        .pipe(gulp.dest(paths.coffee.out));
-
-    gulp.src(paths.js.in)
+        .pipe(gulp.dest(paths.js.out))
         .pipe(rev())
         .pipe(gulp.dest(paths.js.out))
         .pipe(revdel())
         .pipe(rev.manifest({ merge: true }))
         .pipe(gulp.dest('.'));
+}
 
+function replaceRevs() {
     var manifest = gulp.src("./rev-manifest.json");
 
     return gulp.src(paths.html)
@@ -159,6 +167,9 @@ function assets() {
         .pipe(gulp.dest(paths.dist))
         .pipe(browserSync.stream());
 }
+
+// Each step reads what the previous one wrote, so they must run in series
+var assets = gulp.series(gulp.parallel(styles, scripts, plugins), revCss, revJs, replaceRevs);
 
 function buildSitemap() {
     return gulp.src(paths.html, { read: false })
@@ -192,9 +203,11 @@ function watch() {
         // You can use the proxy setting to proxy that instead
         // proxy: "yourlocal.dev"
     });
-    gulp.watch(paths.scss.in, assets);
-    gulp.watch(paths.pugs.in, html, assets);
-    gulp.watch(paths.coffee.in, assets);
+    // Rebuild the HTML first so rev-replace has un-hashed asset names to swap for the new hashes
+    var rebuild = gulp.series(html, assets);
+    gulp.watch(paths.scss.in, rebuild);
+    gulp.watch(['./app/pug/**/*.pug', './app/data/*.json'], rebuild);
+    gulp.watch(paths.coffee.in, rebuild);
     gulp.watch(paths.html, reload);
 }
 

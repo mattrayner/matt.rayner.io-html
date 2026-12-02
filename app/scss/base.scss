@@ -334,7 +334,8 @@ img, object, embed {
 .color--white{ color: #ffffff; }
 .uppercase{ text-transform: uppercase; }
 
-ul.skills {
+ul.skills,
+ul.skills-earlier__list {
   margin: 0;
   list-style: none;
   @include transition(height .3s ease-in-out);
@@ -377,4 +378,44 @@ ul.skills {
       margin: .5em;
     }
   }
+}
+
+// Collapsed list of older skills. Uses native details/summary so it is keyboard and screen reader accessible
+details.skills-earlier {
+  clear: both;
+  float: left;
+  width: 100%;
+  margin-top: 1.5em;
+
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    color: $primary-color;
+    font-weight: 500;
+    padding: .5em .25em;
+
+    // Decorative disclosure triangle, drawn with borders so there is no text for screen readers to announce
+    &::before {
+      content: '';
+      display: inline-block;
+      margin-right: .6em;
+      border-left: .45em solid $primary-color;
+      border-top: .3em solid transparent;
+      border-bottom: .3em solid transparent;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+
+  &[open] summary::before {
+    border-left: .3em solid transparent;
+    border-right: .3em solid transparent;
+    border-top: .45em solid $primary-color;
+    border-bottom: 0;
+  }
+
+  ul.skills-earlier__list { margin-top: .5em; }
 }

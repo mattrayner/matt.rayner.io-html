@@ -1,6 +1,10 @@
 {
   "types": [
     {
+      "slug": "ai",
+      "title": "AI"
+    },
+    {
       "slug": "language",
       "title": "Languages"
     },
@@ -25,15 +29,72 @@
     "major": [
       {
         "types": [
-          "language"
+          "ai",
+          "skill"
         ],
-        "title": "ActionScript"
+        "title": "Agentic Workflows"
+      },
+      {
+        "types": [
+          "ai",
+          "skill"
+        ],
+        "title": "AI Assisted Development"
+      },
+      {
+        "types": [
+          "ai",
+          "skill"
+        ],
+        "title": "AI Change Management"
+      },
+      {
+        "types": [
+          "ai",
+          "skill"
+        ],
+        "title": "AI Guardrails"
+      },
+      {
+        "types": [
+          "ai",
+          "software"
+        ],
+        "title": "Claude Code"
+      },
+      {
+        "types": [
+          "ai",
+          "skill"
+        ],
+        "title": "Context Engineering"
+      },
+      {
+        "types": [
+          "ai",
+          "skill"
+        ],
+        "title": "LLM Cost Optimisation"
+      },
+      {
+        "types": [
+          "ai",
+          "software"
+        ],
+        "title": "OpenAI Codex"
+      },
+      {
+        "types": [
+          "ai",
+          "software"
+        ],
+        "title": "OpenCode"
       },
       {
         "types": [
           "framework"
         ],
-        "title": "Alexa Skills Kit"
+        "title": ".NET"
       },
       {
         "types": [
@@ -43,21 +104,15 @@
       },
       {
         "types": [
-          "language"
+          "skill"
         ],
-        "title": "CoffeeScript"
+        "title": "Developer Experience"
       },
       {
         "types": [
-          "framework"
+          "skill"
         ],
-        "title": "Cordova"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "CSS3"
+        "title": "DevOps"
       },
       {
         "types": [
@@ -67,15 +122,97 @@
       },
       {
         "types": [
+          "knowledge"
+        ],
+        "title": "Embedded Computing"
+      },
+      {
+        "types": [
           "language"
         ],
         "title": "Go"
       },
       {
         "types": [
+          "language",
+          "framework"
+        ],
+        "title": "Node.js"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Python"
+      },
+      {
+        "types": [
+          "language",
+          "framework"
+        ],
+        "title": "Rails"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Ruby"
+      },
+      {
+        "types": [
+          "framework"
+        ],
+        "title": "Terraform"
+      },
+      {
+        "types": [
+          "skill"
+        ],
+        "title": "Training & Coaching"
+      }
+    ],
+    "standard": [
+      {
+        "types": [
           "knowledge"
         ],
-        "title": "Graph Databases"
+        "title": "Agile Methodologies (Kanban)"
+      },
+      {
+        "types": [
+          "knowledge"
+        ],
+        "title": "Agile Methodologies (Scrum)"
+      },
+      {
+        "types": [
+          "framework"
+        ],
+        "title": "AWS Lambda"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "CSS3"
+      },
+      {
+        "types": [
+          "software"
+        ],
+        "title": "Docker"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Elm"
+      },
+      {
+        "types": [
+          "knowledge"
+        ],
+        "title": "Heroku"
       },
       {
         "types": [
@@ -87,19 +224,13 @@
         "types": [
           "language"
         ],
-        "title": "Java (Android)"
-      },
-      {
-        "types": [
-          "language"
-        ],
         "title": "JavaScript"
       },
       {
         "types": [
-          "language"
+          "software"
         ],
-        "title": "MySQL"
+        "title": "JetBrains Suite"
       },
       {
         "types": [
@@ -116,16 +247,9 @@
       },
       {
         "types": [
-          "language",
-          "framework"
+          "knowledge"
         ],
-        "title": "NodeJS"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Objective-C (iOS)"
+        "title": "Open Banking"
       },
       {
         "types": [
@@ -137,106 +261,7 @@
         "types": [
           "language"
         ],
-        "title": "Postgres"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Python"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Ruby"
-      },
-      {
-        "types": [
-          "language",
-          "framework"
-        ],
-        "title": "Rails"
-      },
-      {
-        "types": [
-          "skill"
-        ],
-        "title": "Stakeholder Management"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Swift (iOS & MacOS)"
-      },
-      {
-        "types": [
-          "framework"
-        ],
-        "title": "Terraform"
-      },
-      {
-        "types": [
-          "framework"
-        ],
-        "title": "Vuforia"
-      }
-    ],
-    "standard": [
-      {
-        "types": [
-          "knowledge"
-        ],
-        "title": "Agile Methodologies (Scrum)"
-      },
-      {
-        "types": [
-          "knowledge"
-        ],
-        "title": "Agile Methodologies (Kanban)"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "C# (Unity)"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Elm"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "HAML"
-      },
-      {
-        "types": [
-          "software"
-        ],
-        "title": "Illustrator"
-      },
-      {
-        "types": [
-          "software"
-        ],
-        "title": "InDesign"
-      },
-      {
-        "types": [
-          "software"
-        ],
-        "title": "Photoshop"
-      },
-      {
-        "types": [
-          "language"
-        ],
-        "title": "Python"
+        "title": "PostgreSQL"
       },
       {
         "types": [
@@ -252,27 +277,131 @@
       },
       {
         "types": [
+          "knowledge"
+        ],
+        "title": "Robotics"
+      },
+      {
+        "types": [
           "software"
         ],
         "title": "RSpec"
       },
       {
         "types": [
-          "software"
+          "framework"
         ],
-        "title": "Jet Brains Suite"
+        "title": "Serverless"
+      },
+      {
+        "types": [
+          "skill"
+        ],
+        "title": "Stakeholder Management"
+      }
+    ],
+    "earlier": [
+      {
+        "types": [
+          "language"
+        ],
+        "title": "ActionScript"
+      },
+      {
+        "types": [
+          "framework"
+        ],
+        "title": "Alexa Skills Kit"
       },
       {
         "types": [
           "language"
         ],
-        "title": "SparQL"
+        "title": "C# (Unity)"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "CoffeeScript"
+      },
+      {
+        "types": [
+          "framework"
+        ],
+        "title": "Cordova"
+      },
+      {
+        "types": [
+          "knowledge"
+        ],
+        "title": "Graph Databases"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Haml"
       },
       {
         "types": [
           "software"
         ],
-        "title": "SASS"
+        "title": "Illustrator"
+      },
+      {
+        "types": [
+          "software"
+        ],
+        "title": "InDesign"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Java (Android)"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "MySQL"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Objective-C (iOS)"
+      },
+      {
+        "types": [
+          "software"
+        ],
+        "title": "Photoshop"
+      },
+      {
+        "types": [
+          "software"
+        ],
+        "title": "Sass"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "SPARQL"
+      },
+      {
+        "types": [
+          "language"
+        ],
+        "title": "Swift (iOS & macOS)"
+      },
+      {
+        "types": [
+          "framework"
+        ],
+        "title": "Vuforia"
       }
     ]
   },
@@ -291,27 +420,43 @@
       "startDate": "2023-10-01",
       "location": "Remote",
       "contract": true,
+      "description": "Working as a Senior Software Engineer at Vorwerk, my focus is on bringing AI into the way our teams build software. That means introducing AI coding tools such as Claude Code, OpenAI Codex and OpenCode, designing the guardrails around them, building tooling to keep the developer experience cost effective, and training engineers to get the most out of them, from the basics through to best practices. Alongside this I contribute directly to the codebases of the legacy and contemporary cloud platforms behind hundreds of thousands of robot vacuums (and their humans), as well as working across DevOps and embedded computing, with elements built on Elixir, Node, Python, .NET and Terraform.",
       "company": {
         "name": "Vorwerk",
         "url": "https://www.vorwerk.com",
         "twitter": "vorwerk_gruppe"
       },
       "skills": [
+        ".NET",
+        "Agentic Workflows",
         "Agile Methodologies (Kanban)",
+        "AI Assisted Development",
+        "AI Change Management",
+        "AI Guardrails",
         "Amazon Web Services",
-        "*NIX Bash",
+        "Claude Code",
+        "Context Engineering",
+        "Developer Experience",
+        "DevOps",
         "Elixir",
+        "Embedded Computing",
         "Go",
         "Heroku",
-        "Jet Brains Suite",
+        "JetBrains Suite",
+        "LLM Cost Optimisation",
+        "*NIX Bash",
+        "OpenAI Codex",
+        "OpenCode",
         "PHP",
-        "Postgres",
+        "PostgreSQL",
         "Python",
         "Rails",
+        "Robotics",
         "RSpec",
         "Ruby",
         "Stakeholder Management",
-        "Terraform"
+        "Terraform",
+        "Training & Coaching"
       ]
     },
     {
@@ -341,10 +486,10 @@
       },
       "skills": [
         "Amazon Web Services",
-        "NodeJS",
+        "Node.js",
         "Serverless",
         "Stakeholder Management"
-       ]
+      ]
     },
     {
       "title": "Technical Lead",
@@ -360,15 +505,15 @@
         "twitter": "comparethemkt"
       },
       "skills": [
-        "Agile (Kanban)",
+        "Agile Methodologies (Kanban)",
         "Amazon Web Services",
+        "AWS Lambda",
         "Docker",
         "Elixir",
-        "ELM",
-        "Lambda",
+        "Elm",
         "Networking",
         "Open Banking",
-        "Postgres",
+        "PostgreSQL",
         "Python",
         "Terraform"
       ]
@@ -386,16 +531,16 @@
         "twitter": "The_BGL_Group"
       },
       "skills": [
-        "Agile (Kanban)",
+        "Agile Methodologies (Kanban)",
         "Amazon Web Services",
+        "AWS Lambda",
         "Docker",
         "Elixir",
-        "ELM",
-        "Lambda",
+        "Elm",
         "Networking",
-        "NodeJS",
+        "Node.js",
         "Open Banking",
-        "Postgres",
+        "PostgreSQL",
         "Python",
         "Rails",
         "React",
@@ -417,18 +562,18 @@
         "twitter": "ParliDigital"
       },
       "skills": [
-        "Agile (Scrum)",
+        "Agile Methodologies (Scrum)",
         "Alexa Skills Kit",
         "Amazon Web Services",
         "Docker",
         "Go",
         "Graph Databases",
+        "Node.js",
         "Rails",
         "RSpec",
         "Ruby",
-        "SparQL",
-        "Terraform",
-        "NodeJS"
+        "SPARQL",
+        "Terraform"
       ]
     },
     {
@@ -451,7 +596,7 @@
         "MySQL",
         "Networking",
         "PHP",
-        "SASS"
+        "Sass"
       ]
     },
     {
@@ -471,21 +616,21 @@
         "CoffeeScript",
         "Cordova",
         "CSS3",
-        "HAML",
+        "Haml",
         "HTML5",
         "Java (Android)",
         "JavaScript",
         "MySQL",
         "*NIX Bash",
-        "NodeJS",
+        "Node.js",
         "Objective-C (iOS)",
         "Photoshop",
         "PHP",
         "Rails",
         "RSpec",
         "Ruby",
-        "SASS",
-        "Swift (iOS & MacOS)",
+        "Sass",
+        "Swift (iOS & macOS)",
         "Vuforia"
       ]
     },
@@ -529,7 +674,7 @@
         "twitter": "SpringerNature"
       },
       "skills": [
-        "Agile (Scrum)",
+        "Agile Methodologies (Scrum)",
         "MySQL",
         "Rails",
         "RSpec",
@@ -549,10 +694,10 @@
         "twitter": "BCSGcloud"
       },
       "skills": [
-        "Agile (Kanban)",
-        "Coffee",
+        "Agile Methodologies (Kanban)",
+        "CoffeeScript",
         "CSS3",
-        "HAML",
+        "Haml",
         "HTML5",
         "JavaScript",
         "MySQL",
@@ -560,7 +705,7 @@
         "Rails",
         "RSpec",
         "Ruby",
-        "SASS"
+        "Sass"
       ]
     },
     {
@@ -577,7 +722,7 @@
       },
       "duplicate": true,
       "skills": [
-        "Agile (Kanban)",
+        "Agile Methodologies (Kanban)",
         "CSS3",
         "HTML5",
         "JavaScript",
@@ -591,7 +736,7 @@
       "endDate": "2013-11-22",
       "location": "Canterbury, UK",
       "contract": false,
-      "description": "In this role I primarily used HTML, CSS, JavaScript and JQuery to rebuild an existing website using best practices at the time.",
+      "description": "In this role I primarily used HTML, CSS, JavaScript and jQuery to rebuild an existing website using best practices at the time.",
       "company": {
         "name": "Kent Union",
         "url": "https://kentunion.co.uk",

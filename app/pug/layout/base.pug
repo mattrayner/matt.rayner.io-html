@@ -10,7 +10,7 @@ html(lang="en")
     meta(name='google-site-verification',content='hcPvgtiZY5_duFesXU2nigbj7lIE6xwgWqbUAbJiXwg')
 
     // Title
-    - title = title || 'Matt Rayner | Full stack polyglot engineer in London | I design and develop beautiful things for online and mobile'
+    - title = title || 'Matt Rayner | Tech lead in London | AI change management & AI assisted development'
     title #{title}
 
     // SEO
@@ -18,9 +18,9 @@ html(lang="en")
     - canonicalUrl = canonicalUrl || baseUrl
     link(rel='canonical',href=canonicalUrl)
 
-    - keywords = keywords || 'matt,rayner,ruby,tech,lead,software,engineer,php,cordova,ios,android,vuforia,python,terraform,aws'
+    - keywords = keywords || 'matt,rayner,ai,claude,ruby,tech,lead,software,engineer,php,cordova,ios,android,vuforia,python,terraform,aws'
     meta(name='keywords', content=keywords)
-    - description = description || 'I\'m Matt Rayner, a polyglot, full stack engineer based in south east London, UK. I\'ve got 10+ years commercial experience in mobile and web development with an addiction to learning new things'
+    - description = description || 'I\'m Matt Rayner, a tech lead and polyglot engineer based in south east London, UK. I\'ve got 10+ years commercial experience in mobile and web development, and I help teams make the most of AI, with an addiction to learning new things'
     meta(name='description', content=description)
 
     // OG tags
@@ -33,14 +33,6 @@ html(lang="en")
     meta(property='og:description', content=socialDescription)
     - facebookImage = facebookImage || baseUrl+'assets/images/social/facebook.jpg'
     meta(property='og:image', content=facebookImage)
-
-    // Twitter tags
-    meta(name='twitter:card', content='summary_large_image')
-    meta(name='twitter:site', content='@mattrayner')
-    meta(name='twitter:title', content=socialTitle)
-    meta(name='twitter:description', content=socialDescription)
-    - twitterImage = twitterImage || baseUrl+'assets/images/social/twitter.jpg'
-    meta(name='twitter:image', content=twitterImage)
 
     // Favicon
     link(rel='shortcut icon',href=baseUrl+'assets/images/favicon/favicon.ico',type='image/x-icon')
@@ -61,7 +53,6 @@ html(lang="en")
          "sameAs" : [
             "https://www.facebook.com/matthewrayner",
             "https://uk.linkedin.com/in/mattrayner",
-            "https://twitter.com/mattrayner",
             "https://instagram.com/mattrayner",
             "https://github.com/mattrayner",
             "https://plus.google.com/104559413596977954510"
@@ -98,7 +89,6 @@ html(lang="en")
           "sameAs" : [
             "https://www.facebook.com/matthewrayner",
             "https://uk.linkedin.com/in/mattrayner",
-            "https://twitter.com/mattrayner",
             "https://instagram.com/mattrayner",
             "https://github.com/mattrayner",
             "https://plus.google.com/104559413596977954510"
@@ -166,8 +156,6 @@ html(lang="en")
           .small-12.medium-3.columns.social.text-right
             a(href='https://github.com/mattrayner', target='_blank', rel='noopener')
               img(src=baseUrl + 'assets/images/social-circle-github.svg', alt='Matt Rayner on GitHub')
-            a(href='https://twitter.com/mattrayner', target='_blank', rel='noopener')
-              img(src=baseUrl + 'assets/images/social-circle-twitter.svg', alt='@mattrayner on Twitter')
             a(href='https://uk.linkedin.com/in/mattrayner', target='_blank', rel='noopener')
               img(src=baseUrl + 'assets/images/social-circle-linkedin.svg', alt='Matt Rayner on LinkedinIn')
             a(href='https://facebook.com/matthewrayner', target='_blank', rel='noopener')
