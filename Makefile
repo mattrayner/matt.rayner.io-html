@@ -9,6 +9,9 @@ build:
 	$(GULP)
 
 deploy: build-release
+	# gulp keeps each source file's old timestamp, and `aws s3 sync` skips files whose size is unchanged
+	# and whose timestamp is older, so refresh the HTML timestamps to make sure changed pages upload
+	touch dist/*.html
 	aws s3 --profile raynerdigital sync dist/ s3://matt.rayner.io
 	aws s3 --profile raynerdigital mv s3://matt.rayner.io/about.html s3://matt.rayner.io/about
 	aws cloudfront --profile raynerdigital create-invalidation --distribution-id E3HOG8IOQC2JWY \
