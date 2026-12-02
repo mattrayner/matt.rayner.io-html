@@ -14,9 +14,9 @@ deploy: build-release
 	touch dist/*.html
 	aws s3 --profile raynerdigital sync dist/ s3://matt.rayner.io
 	aws s3 --profile raynerdigital mv s3://matt.rayner.io/about.html s3://matt.rayner.io/about
+	# CloudFront only allows a wildcard at the end of a path, so patterns like /*.html match nothing
 	aws cloudfront --profile raynerdigital create-invalidation --distribution-id E3HOG8IOQC2JWY \
-			--paths '/' '/about' '/assets/images/*' '/assets/images/social/*' '/assets/images/employment/*' '/assets/images/favicon/*' \
-					'/js/*' '/css/*' '/*.html' '/*.xml' '/*.pdf' '/*.jpg' '/*.png'
+			--paths '/*'
 
 deploy-ci: build-release
 	aws s3 sync dist/ s3://matt.rayner.io
